@@ -100,6 +100,49 @@ button {
     #090b10;
 }
 
+.bg-photo-layer {
+  position: absolute;
+  inset: -3%;
+  background-image: url("assets/suraj.jpg");
+  background-size: cover;
+  background-position: 62% 18%;
+  background-repeat: no-repeat;
+  opacity: 0.13;
+  filter: grayscale(42%) contrast(1.22) brightness(0.56) blur(1.5px);
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 60% 34%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 94%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 60% 34%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 94%
+  );
+  transform: scale(1.03);
+  animation: bgPhotoDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.bg-photo-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 11, 16, 0.62) 0%, rgba(9, 11, 16, 0.38) 42%, rgba(9, 11, 16, 0.88) 100%),
+    radial-gradient(circle at 60% 32%, rgba(56, 189, 248, 0.08), rgba(9, 11, 16, 0.72) 68%);
+}
+
+@keyframes bgPhotoDrift {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -1%, 0);
+  }
+}
+
 .light-beam {
   position: absolute;
   filter: blur(70px);
@@ -1440,6 +1483,7 @@ button {
     scroll-behavior: auto;
   }
 
+  .bg-photo-layer,
   .light-beam,
   .bokeh-orb,
   .pulse-dot,
