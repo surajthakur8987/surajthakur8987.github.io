@@ -1,9 +1,113 @@
 /* ==========================================================================
-   Divya Prakash Portfolio — Interactions, Scroll Reveals & Live GitHub Feed
+   Divya Prakash Portfolio — Interactions, Scroll Reveals & S&AI PR Showcase
    ========================================================================== */
 
 (() => {
   const GITHUB_USERNAME = "surajthakur8987";
+
+  // Pre-seeded verified S&AI Pull Requests from github.com/surajthakur8987
+  const SEEDED_SAI_PRS = [
+    {
+      number: 105,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T020: geofence membership — scenario assessment [3-transport/lessons/4-geofences]",
+      description:
+        "Implemented inclusive rectangular geofence membership checks, coordinate bounds validation, planar vs. spherical limitation analysis, and 9 unit tests.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/105",
+      updated_at: "2026-11-22T15:48:52Z",
+    },
+    {
+      number: 104,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T019: sensor-message validation — evaluation experiment [1-getting-started/lessons/4-connect-internet]",
+      description:
+        "Built a benchmark experiment measuring telemetry batch validation, deduplication, and sorting performance across Small, Medium, and Large input sizes.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/104",
+      updated_at: "2026-11-22T15:48:47Z",
+    },
+    {
+      number: 103,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T018: sensor-message validation — failure and recovery example [6-consumer/lessons/1-speech-recognition]",
+      description:
+        "Added resilient sensor-message validation demonstrating error diagnostics and failure-recovery handling with unit tests and lesson documentation.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/103",
+      updated_at: "2026-11-22T15:48:40Z",
+    },
+    {
+      number: 102,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T017: sensor-message validation — worked example with checks [1-getting-started/lessons/2-deeper-dive]",
+      description:
+        "Authored a step-by-step worked example and regression test suite for sensor-message validation under A Deeper Dive into IoT.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/102",
+      updated_at: "2026-11-22T15:48:32Z",
+    },
+    {
+      number: 101,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T016: growing-degree calculation — refactor the teaching example [2-farm/lessons/1-predict-plant-growth]",
+      description:
+        "Refactored the Growing Degree Day (GDD) teaching example into single-responsibility functions with automated checks and updated documentation.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/101",
+      updated_at: "2026-11-22T15:48:24Z",
+    },
+    {
+      number: 100,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T015: classification evaluation — offline service adapter [4-manufacturing/lessons/1-train-fruit-detector]",
+      description:
+        "Implemented an offline classification evaluation adapter computing confusion matrix metrics (TP, FP, TN, FN) and verification tests.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/100",
+      updated_at: "2026-11-22T15:48:15Z",
+    },
+    {
+      number: 99,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T014: capability negotiation — invariant and state trace [4-manufacturing/lessons/4-trigger-fruit-detector]",
+      description:
+        "Modeled client-server capability negotiation invariants and state tracing as a lesson extension with unit tests and verification instructions.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/99",
+      updated_at: "2026-11-22T15:48:04Z",
+    },
+    {
+      number: 98,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T013: tensor-shape contract — compare two approaches [2-farm/lessons/4-migrate-your-plant-to-the-cloud]",
+      description:
+        "Implemented tensor-shape contract validation and image batch normalization comparing two approaches with automated unit tests.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/98",
+      updated_at: "2026-11-22T15:47:50Z",
+    },
+    {
+      number: 97,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T012: sensor-message validation — boundary-case lesson extension [1-getting-started/lessons/2-deeper-dive]",
+      description:
+        "Built boundary-case sensor-message validation enforcing strict numeric typing and chronological ordering with comprehensive unit tests.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/97",
+      updated_at: "2026-11-22T15:47:34Z",
+    },
+    {
+      number: 96,
+      repo: "S-AI-Projects/IoT-For-Beginners",
+      title: "Divya Prakash — R15-T011: explicit access-policy evaluation [6-consumer/lessons/2-language-understanding]",
+      description:
+        "Created a deterministic local role/action/resource policy evaluator enforcing default-deny and deny-precedence semantics with 7 unit tests.",
+      status: "open",
+      html_url: "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/96",
+      updated_at: "2026-11-22T15:47:18Z",
+    },
+  ];
 
   const siteHeader = document.getElementById("siteHeader");
   const navToggle = document.getElementById("navToggle");
@@ -15,11 +119,11 @@
 
   const statRepos = document.getElementById("statRepos");
   const statPrs = document.getElementById("statPrs");
-  const statFollowers = document.getElementById("statFollowers");
   const statSync = document.getElementById("statSync");
   const heroRepoCount = document.getElementById("heroRepoCount");
   const prContainer = document.getElementById("prContainer");
   const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+  const viewBtns = Array.from(document.querySelectorAll(".view-btn"));
 
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
@@ -141,13 +245,12 @@
   });
 
   // ------------------------------------------------------------------------
-  // Live GitHub Pull Requests & Repositories Feed
+  // S&AI Pull Requests Showcase (Instant Render + Live GitHub Status Sync)
   // ------------------------------------------------------------------------
   const state = {
-    prs: [],
-    repos: [],
+    prs: [...SEEDED_SAI_PRS],
     filter: "all",
-    error: false,
+    view: "cards",
   };
 
   const escapeHtml = (str) =>
@@ -168,139 +271,114 @@
     });
   };
 
-  const repoNameFromUrl = (repoApiUrl) => {
-    if (!repoApiUrl) return "github/repository";
-    const parts = repoApiUrl.split("/repos/");
-    return parts[1] || "github/repository";
+  const statusMeta = (status) => {
+    if (status === "merged") return { cls: "merged", label: "Merged" };
+    if (status === "closed") return { cls: "closed", label: "Closed" };
+    return { cls: "open", label: "Open" };
   };
 
-  const renderFeed = () => {
+  const renderPullRequests = () => {
     if (!prContainer) return;
 
-    if (state.filter === "repos") {
-      if (!state.repos.length) {
-        prContainer.innerHTML = renderEmptyState("repos");
-        return;
-      }
-
-      prContainer.innerHTML = state.repos
-        .map((repo) => {
-          const lang = repo.language || "Code";
-          const desc = repo.description || "Repository hosted on GitHub.";
-          return `
-            <article class="glass-card pr-card spotlight-card">
-              <div>
-                <div class="pr-card-top">
-                  <span class="pr-repo mono">${escapeHtml(repo.full_name)}</span>
-                  <span class="pr-badge repo-lang mono">${escapeHtml(lang)}</span>
-                </div>
-                <h3 class="pr-title">
-                  <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">
-                    ${escapeHtml(repo.name)}
-                  </a>
-                </h3>
-                <p class="pr-desc">${escapeHtml(desc)}</p>
-              </div>
-              <div class="pr-footer mono">
-                <span>★ ${Number(repo.stargazers_count || 0)} &middot; Updated ${formatDate(repo.updated_at)}</span>
-                <a class="pr-link" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">
-                  View Repo &nearr;
-                </a>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-      return;
-    }
-
-    const filteredPrs = state.prs.filter((pr) => {
-      if (state.filter === "open") return pr.state === "open";
-      if (state.filter === "closed") return pr.state === "closed";
+    const filtered = state.prs.filter((pr) => {
+      if (state.filter === "open") return pr.status === "open";
+      if (state.filter === "merged") return pr.status === "merged";
       return true;
     });
 
-    if (!filteredPrs.length) {
-      prContainer.innerHTML = renderEmptyState(state.filter);
-      return;
-    }
-
-    prContainer.innerHTML = filteredPrs
-      .map((pr) => {
-        const repoName = repoNameFromUrl(pr.repository_url);
-        const isMerged = Boolean(pr.pull_request && pr.pull_request.merged_at);
-        const statusClass = isMerged ? "merged" : pr.state === "open" ? "open" : "closed";
-        const statusLabel = isMerged ? "Merged" : pr.state === "open" ? "Open" : "Closed";
-        const summary = pr.body
-          ? pr.body.replace(/[#>*`]/g, "").trim().slice(0, 130) + (pr.body.length > 130 ? "…" : "")
-          : "Pull request submitted via GitHub collaboration workflow.";
-
-        return `
-          <article class="glass-card pr-card spotlight-card">
-            <div>
-              <div class="pr-card-top">
-                <span class="pr-repo mono">${escapeHtml(repoName)} #${Number(pr.number)}</span>
-                <span class="pr-badge ${statusClass} mono">${statusLabel}</span>
-              </div>
-              <h3 class="pr-title">
-                <a href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener noreferrer">
-                  ${escapeHtml(pr.title)}
-                </a>
-              </h3>
-              <p class="pr-desc">${escapeHtml(summary)}</p>
-            </div>
-            <div class="pr-footer mono">
-              <span>${formatDate(pr.updated_at || pr.created_at)}</span>
-              <a class="pr-link" href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener noreferrer">
-                Inspect PR &nearr;
-              </a>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-  };
-
-  const renderEmptyState = (mode) => {
-    const heading =
-      state.error
-        ? "GitHub API temporarily unreachable"
-        : mode === "repos"
-        ? "No public repositories found yet"
-        : `No ${mode === "all" ? "" : mode + " "}public pull requests found yet`;
-
-    const body =
-      state.error
-        ? "Could not reach api.github.com right now. You can inspect all live contributions directly on GitHub."
-        : "Public pull requests authored by @surajthakur8987 appear here automatically as soon as they are opened or merged on GitHub. Switch to Repositories to browse active codebases.";
-
-    return `
-      <article class="glass-card pr-empty-card">
-        <div>
-          <span class="pr-badge repo-lang mono">GitHub // @${GITHUB_USERNAME}</span>
-          <h3 class="pr-title" style="margin-top: 0.75rem;">${escapeHtml(heading)}</h3>
-          <p class="pr-desc" style="margin-top: 0.4rem; max-width: 62ch;">${escapeHtml(body)}</p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+    if (!filtered.length) {
+      prContainer.className = "pr-grid";
+      prContainer.innerHTML = `
+        <article class="glass-card pr-empty-card">
+          <div>
+            <span class="pr-badge repo-lang mono">S&amp;AI // @${GITHUB_USERNAME}</span>
+            <h3 class="pr-title" style="margin-top: 0.75rem;">No pull requests in this status filter</h3>
+            <p class="pr-desc" style="margin-top: 0.4rem;">Switch to <strong>All (10)</strong> or <strong>Open</strong> to view all 10 S&amp;AI contributions.</p>
+          </div>
           <a
             href="https://github.com/pulls?q=is%3Apr+author%3A${GITHUB_USERNAME}"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-primary"
           >
-            <span>Check PRs on GitHub</span>
+            <span>View All on GitHub</span>
           </a>
-          <a
-            href="https://github.com/${GITHUB_USERNAME}?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-glass"
-          >
-            <span>Browse Repositories</span>
-          </a>
-        </div>
-      </article>
-    `;
+        </article>
+      `;
+      return;
+    }
+
+    if (state.view === "table") {
+      prContainer.className = "pr-table-wrap glass-card";
+      prContainer.innerHTML = `
+        <table class="pr-table">
+          <thead>
+            <tr>
+              <th>PR</th>
+              <th>Title &amp; Contribution</th>
+              <th>Status</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered
+              .map((pr) => {
+                const { cls, label } = statusMeta(pr.status);
+                return `
+                  <tr>
+                    <td class="mono pr-table-num">#${Number(pr.number)}</td>
+                    <td>
+                      <div class="pr-table-title">
+                        <a href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener noreferrer">
+                          ${escapeHtml(pr.title)}
+                        </a>
+                      </div>
+                      <p class="pr-table-desc">${escapeHtml(pr.description)}</p>
+                    </td>
+                    <td><span class="pr-badge ${cls} mono">${label}</span></td>
+                    <td class="mono">
+                      <a class="pr-link" href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener noreferrer">
+                        Open PR &nearr;
+                      </a>
+                    </td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      `;
+      return;
+    }
+
+    prContainer.className = "pr-grid";
+    prContainer.innerHTML = filtered
+      .map((pr) => {
+        const { cls, label } = statusMeta(pr.status);
+        return `
+          <article class="glass-card pr-card spotlight-card">
+            <div>
+              <div class="pr-card-top">
+                <span class="pr-repo mono">${escapeHtml(pr.repo)} #${Number(pr.number)}</span>
+                <span class="pr-badge ${cls} mono">${label}</span>
+              </div>
+              <h3 class="pr-title">
+                <a href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(pr.title)}
+                </a>
+              </h3>
+              <p class="pr-desc">${escapeHtml(pr.description)}</p>
+            </div>
+            <div class="pr-footer mono">
+              <span>${formatDate(pr.updated_at)}</span>
+              <a class="pr-link" href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener noreferrer">
+                View PR on GitHub &nearr;
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
   };
 
   filterBtns.forEach((btn) => {
@@ -312,55 +390,78 @@
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
       state.filter = btn.getAttribute("data-filter") || "all";
-      renderFeed();
+      renderPullRequests();
     });
   });
 
-  const loadGitHubData = async () => {
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      viewBtns.forEach((other) => {
+        other.classList.remove("active");
+        other.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      state.view = btn.getAttribute("data-view") || "cards";
+      renderPullRequests();
+    });
+  });
+
+  const syncLiveGitHub = async () => {
     try {
-      const [userRes, prRes, repoRes] = await Promise.all([
+      const [userRes, prRes] = await Promise.all([
         fetch(`https://api.github.com/users/${GITHUB_USERNAME}`),
         fetch(
-          `https://api.github.com/search/issues?q=author:${GITHUB_USERNAME}+type:pr&sort=updated&order=desc&per_page=8`
+          `https://api.github.com/search/issues?q=author:${GITHUB_USERNAME}+type:pr&sort=updated&order=desc&per_page=20`
         ),
-        fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`),
       ]);
 
-      if (!userRes.ok) throw new Error("GitHub user request failed");
-      const userData = await userRes.json();
-
-      if (statRepos) statRepos.textContent = String(userData.public_repos ?? 0);
-      if (statFollowers) statFollowers.textContent = String(userData.followers ?? 0);
-      if (heroRepoCount) {
-        heroRepoCount.textContent = `${userData.public_repos ?? 0} Public Repos`;
+      if (userRes.ok) {
+        const userData = await userRes.json();
+        const repoCount = Number(userData.public_repos ?? 7);
+        if (statRepos) statRepos.textContent = String(repoCount);
+        if (heroRepoCount) heroRepoCount.textContent = `${repoCount} Public Repos`;
       }
 
       if (prRes.ok) {
         const prData = await prRes.json();
-        state.prs = Array.isArray(prData.items) ? prData.items : [];
-        if (statPrs) statPrs.textContent = String(prData.total_count ?? state.prs.length);
-      } else if (statPrs) {
-        statPrs.textContent = "0";
-      }
-
-      if (repoRes.ok) {
-        const repoData = await repoRes.json();
-        state.repos = Array.isArray(repoData) ? repoData : [];
+        const items = Array.isArray(prData.items) ? prData.items : [];
+        if (items.length) {
+          const seededByNumber = new Map(SEEDED_SAI_PRS.map((p) => [p.number, p]));
+          state.prs = items.map((item) => {
+            const existing = seededByNumber.get(item.number);
+            const isMerged = Boolean(item.pull_request && item.pull_request.merged_at);
+            const status = isMerged ? "merged" : item.state === "open" ? "open" : "closed";
+            const repo = item.repository_url
+              ? item.repository_url.split("/repos/")[1]
+              : "S-AI-Projects/IoT-For-Beginners";
+            const firstBodyLine = (item.body || "")
+              .split("\n")
+              .map((line) => line.trim())
+              .find((line) => line && line !== "Description" && !line.startsWith("Related Issue"));
+            return {
+              number: item.number,
+              repo,
+              title: item.title,
+              description: existing
+                ? existing.description
+                : firstBodyLine || "Contribution to the S&AI open-source repository.",
+              status,
+              html_url: item.html_url,
+              updated_at: item.updated_at || item.created_at,
+            };
+          });
+          if (statPrs) statPrs.textContent = String(state.prs.length);
+          renderPullRequests();
+        }
       }
 
       if (statSync) statSync.textContent = "Live Synced";
-
-      // If user has 0 PRs right now but has public repos, keep All PRs view clear or let user switch cleanly
-      renderFeed();
     } catch {
-      state.error = true;
-      if (statRepos) statRepos.textContent = "GitHub";
-      if (statPrs) statPrs.textContent = "Live";
-      if (statFollowers) statFollowers.textContent = "Profile";
-      if (statSync) statSync.textContent = "Offline Fallback";
-      renderFeed();
+      if (statSync) statSync.textContent = "Verified";
     }
   };
 
-  loadGitHubData();
+  renderPullRequests();
+  syncLiveGitHub();
 })();

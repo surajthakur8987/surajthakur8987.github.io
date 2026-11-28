@@ -105,21 +105,21 @@ button {
   inset: -3%;
   background-image: url("assets/suraj.jpg");
   background-size: cover;
-  background-position: 62% 18%;
+  background-position: center 16%;
   background-repeat: no-repeat;
-  opacity: 0.13;
-  filter: grayscale(42%) contrast(1.22) brightness(0.56) blur(1.5px);
+  opacity: 0.28;
+  filter: grayscale(25%) contrast(1.18) brightness(0.78) blur(0.6px);
   mask-image: radial-gradient(
-    ellipse 78% 72% at 60% 34%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 55%,
-    transparent 94%
+    ellipse 86% 80% at 64% 38%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.68) 58%,
+    transparent 96%
   );
   -webkit-mask-image: radial-gradient(
-    ellipse 78% 72% at 60% 34%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 55%,
-    transparent 94%
+    ellipse 86% 80% at 64% 38%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.68) 58%,
+    transparent 96%
   );
   transform: scale(1.03);
   animation: bgPhotoDrift 28s ease-in-out infinite alternate;
@@ -130,8 +130,8 @@ button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(9, 11, 16, 0.62) 0%, rgba(9, 11, 16, 0.38) 42%, rgba(9, 11, 16, 0.88) 100%),
-    radial-gradient(circle at 60% 32%, rgba(56, 189, 248, 0.08), rgba(9, 11, 16, 0.72) 68%);
+    linear-gradient(90deg, rgba(9, 11, 16, 0.88) 0%, rgba(9, 11, 16, 0.56) 46%, rgba(9, 11, 16, 0.24) 100%),
+    linear-gradient(180deg, rgba(9, 11, 16, 0.5) 0%, rgba(9, 11, 16, 0.14) 45%, rgba(9, 11, 16, 0.86) 100%);
 }
 
 @keyframes bgPhotoDrift {
@@ -846,6 +846,19 @@ button {
   color: var(--accent-cyan);
 }
 
+.stat-repo-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #dbeafe;
+}
+
+.gh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .gh-filters {
   display: inline-flex;
   flex-wrap: wrap;
@@ -856,7 +869,8 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.filter-btn {
+.filter-btn,
+.view-btn {
   border: 0;
   background: transparent;
   color: var(--text-secondary);
@@ -867,14 +881,145 @@ button {
   transition: background-color var(--transition), color var(--transition);
 }
 
-.filter-btn:hover {
+.filter-btn:hover,
+.view-btn:hover {
   color: var(--text-primary);
 }
 
-.filter-btn.active {
+.filter-btn.active,
+.view-btn.active {
   color: #06101b;
   background: linear-gradient(135deg, #67e8f9, #818cf8);
   font-weight: 600;
+}
+
+.pr-table-wrap {
+  overflow-x: auto;
+  padding: 0.4rem;
+}
+
+.pr-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.pr-table th,
+.pr-table td {
+  padding: 1rem 1.05rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  vertical-align: top;
+}
+
+.pr-table th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.pr-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pr-table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.pr-table-num {
+  color: var(--accent-cyan);
+  white-space: nowrap;
+}
+
+.pr-table-title a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pr-table-title a:hover {
+  color: var(--accent-cyan);
+}
+
+.pr-table-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Projects Grid
+   ========================================================================== */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.project-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-type {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
+
+.project-ext {
+  font-size: 0.76rem;
+  color: #bae6fd;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.project-ext:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.project-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.26rem;
+}
+
+.project-desc {
+  margin: 0 0 0.4rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.milestones-grid {
+  margin-top: 2rem;
+}
+
+.milestone-link {
+  display: inline-block;
+  font-size: 0.82rem;
+  color: var(--accent-cyan);
+}
+
+.milestone-link:hover {
+  text-decoration: underline;
 }
 
 .pr-grid {
@@ -1425,6 +1570,7 @@ button {
   }
 
   .pr-grid,
+  .projects-grid,
   .skills-grid,
   .achievements-grid,
   .contact-grid {
